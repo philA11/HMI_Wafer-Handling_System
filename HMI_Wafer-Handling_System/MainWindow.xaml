@@ -1,0 +1,94 @@
+﻿<Window x:Class="HMI_Wafer_Handling_System.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HMI_Wafer_Handling_System"
+        mc:Ignorable="d"
+        Title="Wafer Handling HMI" Height="500" Width="900" ResizeMode="NoResize">
+
+    <!-- Resources -->
+    <Window.Resources>
+        <local:BoolToColorConverter x:Key="BoolToColorConverter"/>
+    </Window.Resources>
+
+    <!-- Data Context -->
+    <Window.DataContext>
+        <local:MainViewModel/>
+    </Window.DataContext>
+
+    <!-- Main Layout -->
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+        <StackPanel Orientation="Vertical">
+            <!-- Start/Pause Buttons -->
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Start" Command="{Binding StartCommand}" Width="180" Height="80" Margin="5"/>
+                <Button Content="Pause" Command="{Binding PauseCommand}" Width="180" Height="80" Margin="5"/>
+            </StackPanel>
+            
+            <!-- Input Values for Speed -->
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <!-- Robot Movement Speed -->
+                <StackPanel Orientation="Vertical" Margin="5">
+                    <TextBlock Text="Robot Speed (ms):" FontWeight="Bold" Margin="5"/>
+                    <TextBox Text="{Binding RobotMovementSpeedText, UpdateSourceTrigger=PropertyChanged}" Width="165" Margin="5" IsEnabled="{Binding CanEditSpeeds}"/>
+                </StackPanel>
+                <!-- Wafer Handling Speed -->
+                <StackPanel Orientation="Vertical" Margin="5">
+                    <TextBlock Text="Wafer Handling Speed (ms):" FontWeight="Bold" Margin="5"/>
+                    <TextBox Text="{Binding WaferHandlingDelayText, UpdateSourceTrigger=PropertyChanged}" Width="165" Margin="5" IsEnabled="{Binding CanEditSpeeds}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Transfer Log -->
+            <GroupBox Header="Transfer Log" Margin="5">
+                <ListView ItemsSource="{Binding TransferLog}" Height="250">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="FontFamily" Value="Consolas"/>
+                            <Setter Property="FontSize" Value="12"/>
+                            <Setter Property="Padding" Value="2"/>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                </ListView>
+            </GroupBox>
+        </StackPanel>
+        
+
+        <!-- Load Port 1 -->
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="LP1" FontWeight="Bold" FontSize="20" Margin="5" Padding="30 10"/>
+            <ItemsControl ItemsSource="{Binding LoadPort1.Slots}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Rectangle Width="20" Height="10" Margin="2" Fill="{Binding Converter={StaticResource BoolToColorConverter}}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        
+        <!-- Robot Arm -->
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="Robot Arm" FontWeight="Bold" FontSize="20" Margin="5" Padding="80 10"/>
+            <Ellipse Width="30" Height="150" Fill="Gray">
+                <Ellipse.RenderTransform>
+                    <RotateTransform Angle="{Binding RobotAngle}" CenterX="15" CenterY="150"/>
+                </Ellipse.RenderTransform>
+            </Ellipse>
+        </StackPanel>
+
+        <!-- Load Port 2 -->
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="LP2" FontWeight="Bold" FontSize="20" Margin="5" Padding="30 10"/>
+            <ItemsControl ItemsSource="{Binding LoadPort2.Slots}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Rectangle Width="20" Height="10" Margin="2" Fill="{Binding Converter={StaticResource BoolToColorConverter}}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+    
+    
+</Window>
